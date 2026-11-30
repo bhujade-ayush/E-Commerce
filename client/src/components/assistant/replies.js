@@ -67,7 +67,7 @@ const SCRIPTS = {
 };
 
 
-export async function getReply(message, products) {
+export async function getReply(message, products, history=[]) {
     try {
     return await api('/api/assistant', {
       method: 'POST',

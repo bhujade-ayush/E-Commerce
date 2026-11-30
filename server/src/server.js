@@ -1,4 +1,4 @@
-// Entry point: connect to the database, then start the HTTP server.
+
 import { config } from './config.js';
 import { connectDb } from './db.js';
 import { createApp } from './app.js';
@@ -13,5 +13,6 @@ try {
 
 createApp().listen(config.port, () => {
   console.log(`API running on http://localhost:${config.port}`);
-  if (!config.anthropicApiKey) console.log('  (AI assistant off: set ANTHROPIC_API_KEY to enable it)');
+  if (!config.geminiApiKey) console.log('  (AI assistant off: set GEMINI_API_KEY to enable it)');
+  else console.log(`AI assistant on (${config.geminiModel})`);
 });
