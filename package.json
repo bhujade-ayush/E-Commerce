@@ -1,0 +1,25 @@
+{
+  "name": "storefront",
+  "version": "1.0.0",
+  "description": "- **Project Name**: Storefront   - **Description**: An E-Commerce Website built by [*bhujade-ayush*](https://github.com/bhujade-ayush).   - **Project Link**:    - **Screenshots**:",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhujade-ayush/Storefront.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bhujade-ayush/Storefront/issues"
+  },
+  "homepage": "https://github.com/bhujade-ayush/Storefront#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
