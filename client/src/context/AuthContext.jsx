@@ -1,17 +1,13 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api.js';
 
-// Real authentication through the backend (/api/auth/*).
-// The login token lives in an httpOnly cookie set by the server, so this file
-// never sees or stores it. It only keeps the user's name and email for the UI.
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [checking, setChecking] = useState(true); // true until we know whether someone is signed in
+  const [checking, setChecking] = useState(true); 
 
-  // When the site opens, ask the server who (if anyone) is signed in.
   useEffect(() => {
     let cancelled = false;
     api('/api/auth/me')
@@ -19,7 +15,7 @@ export function AuthProvider({ children }) {
         if (!cancelled) setUser(data.user);
       })
       .catch(() => {
-        /* server unreachable: treat as signed out */
+
       })
       .finally(() => {
         if (!cancelled) setChecking(false);
@@ -49,7 +45,7 @@ export function AuthProvider({ children }) {
         try {
           await api('/api/auth/logout', { method: 'POST' });
         } finally {
-          setUser(null); // sign out in the UI even if the request fails
+          setUser(null); 
         }
       },
     }),

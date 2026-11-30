@@ -7,11 +7,6 @@ import { useAuth } from '../../context/AuthContext.jsx';
 const rowClass =
   'flex min-h-11 w-full items-center rounded-lg px-3 text-left text-[15px] text-ink no-underline hover:bg-surface hover:text-ink';
 
-/**
- * Header account button (desktop).
- * Signed out: person icon → /login (remembers the page you were on).
- * Signed in:  initial in a circle → small dropdown with name, links and "Log out".
- */
 export default function AccountMenu() {
   const { user, logout } = useAuth();
   const location = useLocation();

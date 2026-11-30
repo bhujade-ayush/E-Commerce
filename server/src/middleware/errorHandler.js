@@ -1,18 +1,9 @@
 import { HttpError } from '../lib/httpError.js';
 
-/** Replies 404 for any /api route that doesn't exist. */
 export function apiNotFound(req, res) {
   res.status(404).json({ error: `No API route for ${req.method} ${req.originalUrl}` });
 }
 
-/**
- * The one place errors are turned into replies. Every reply has the same shape:
- *   { error: 'message for the user', fields?: { … } }
- * Unexpected errors are logged in full but only a generic message is sent,
- * so internal details never leak to the browser.
- */
-// Express recognises error handlers by their 4 parameters, so `next` must stay.
-// eslint-disable-next-line no-unused-vars
 export function errorHandler(err, req, res, next) {
   if (err instanceof HttpError) {
     return res.status(err.status).json({ error: err.message, ...err.details });

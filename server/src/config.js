@@ -1,6 +1,3 @@
-// Reads settings from environment variables (loaded from .env by `npm run dev`).
-// Fails fast with a clear message if something required is missing.
-
 function required(name) {
   const value = process.env[name];
   if (!value) {

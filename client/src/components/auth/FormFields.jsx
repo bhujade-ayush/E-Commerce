@@ -2,10 +2,6 @@ import { useState } from 'react';
 import { input as inputClass, label as labelClass } from '../ui/styles.js';
 import { cx } from '../../lib/format.js';
 
-/**
- * Label + input + optional hint + error message, wired up for screen readers.
- * Pass `children` to replace the default <input> (e.g. with <PasswordInput>).
- */
 export function TextField({ id, label, error, hint, optional, children, className = '', ...inputProps }) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -40,7 +36,6 @@ export function TextField({ id, label, error, hint, optional, children, classNam
   );
 }
 
-/** Password input with a Show / Hide button. Use inside <TextField> as its child. */
 export function PasswordInput({ id, error, describedBy, ...props }) {
   const [visible, setVisible] = useState(false);
   return (
@@ -71,7 +66,6 @@ export function PasswordInput({ id, error, describedBy, ...props }) {
   );
 }
 
-/** Red banner for errors that aren't about a single field (e.g. "Incorrect email or password"). */
 export function FormError({ message }) {
   if (!message) return null;
   return (
@@ -83,7 +77,6 @@ export function FormError({ message }) {
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Move keyboard focus to the first field with an error, so the user sees what to fix. */
 export function focusFirstError(errors, idFor) {
   const first = Object.keys(errors)[0];
   if (first) document.getElementById(idFor(first))?.focus();

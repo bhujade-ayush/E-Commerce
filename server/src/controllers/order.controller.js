@@ -5,14 +5,12 @@ import { getCatalog } from '../lib/catalog.js';
 import { priceOrder } from '../lib/pricing.js';
 import { HttpError } from '../lib/httpError.js';
 
-/** Short, readable order number, e.g. "SF-M3K9QZ7A". */
 function makeOrderNumber() {
   const time = Date.now().toString(36).toUpperCase().slice(-6);
   const random = crypto.randomBytes(2).toString('hex').toUpperCase();
   return `SF-${time}${random}`;
 }
 
-/** POST /api/orders: place an order. Prices come from the server's catalogue, not the browser. */
 export async function createOrder(req, res) {
   const { items, shipping, payment, promoCode, contact, address } = req.body;
   const { byId } = await getCatalog();
@@ -55,17 +53,14 @@ export async function createOrder(req, res) {
   res.status(201).json({ order });
 }
 
-/** GET /api/orders: the signed-in shopper's orders, newest first. */
 export async function listOrders(req, res) {
   const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 }).limit(50);
   res.json({ orders });
 }
 
-/** GET /api/orders/:id: one order, only if it belongs to the signed-in shopper. */
 export async function getOrder(req, res) {
   const { id } = req.params;
   if (!mongoose.isValidObjectId(id)) throw new HttpError(404, 'Order not found.');
-  // Filtering by user too means nobody can view someone else's order by guessing its id.
   const order = await Order.findOne({ _id: id, user: req.user._id });
   if (!order) throw new HttpError(404, 'Order not found.');
   res.json({ order });

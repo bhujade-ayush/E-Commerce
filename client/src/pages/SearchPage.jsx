@@ -22,10 +22,7 @@ const SORTS = {
   high: { label: 'Price: high to low', fn: (a, b) => b.price - a.price },
 };
 
-/**
- * /search?q=linen  (+ optional &sale=1)
- * Filters live in the URL too (cat, price, sort) so results can be shared and the back button works.
- */
+
 export default function SearchPage() {
   const { search } = useProducts();
 

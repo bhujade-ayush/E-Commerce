@@ -1,11 +1,6 @@
 import { useCart } from '../../context/CartContext.jsx';
 import { inr } from '../../lib/format.js';
 
-/**
- * Subtotal / delivery / discount rows and the total.
- * `showTotal={false}` hides the total; `onlyTotal` shows only the total.
- * `deliveryOverride` lets checkout swap in the chosen delivery price.
- */
 export default function OrderTotals({ showTotal = true, onlyTotal = false, deliveryOverride }) {
   const { subtotal, delivery, discount, promo } = useCart();
   const deliveryFee = deliveryOverride ?? delivery;

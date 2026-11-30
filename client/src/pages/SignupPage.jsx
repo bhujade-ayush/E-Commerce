@@ -122,7 +122,7 @@ export default function SignupPage() {
                   {ok ? (
                     <Icon name="check" size={14} strokeWidth={2.5} />
                   ) : (
-                    <span aria-hidden="true" className="mx-[3px] h-2 w-2 rounded-full border border-current" />
+                    <span aria-hidden="true" className="mx-0.75 h-2 w-2 rounded-full border border-current" />
                   )}
                   {r.label}
                   <span className="sr-only">{ok ? ' — done' : ' — not yet'}</span>
@@ -152,7 +152,7 @@ export default function SignupPage() {
               onChange={set('terms')}
               aria-invalid={errors.terms ? true : undefined}
               aria-describedby={errors.terms ? `${fieldId('terms')}-error` : undefined}
-              className="m-0 mt-0.5 h-[18px] w-[18px] shrink-0 accent-brand"
+              className="m-0 mt-0.5 h-4.5 w-4.5 shrink-0 accent-brand"
             />
             <span>
               I agree to the <a href="#">Terms of use</a> and <a href="#">Privacy policy</a>.

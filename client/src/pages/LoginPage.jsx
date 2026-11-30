@@ -25,7 +25,6 @@ export default function LoginPage() {
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Already signed in (or just signed in): go back to where the shopper came from.
   if (isLoggedIn) return <Navigate to={from} replace />;
 
   const set = (name) => (e) => {
@@ -46,7 +45,6 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login({ ...values, email: values.email.trim() });
-      // success: isLoggedIn becomes true and <Navigate> above redirects
     } catch (err) {
       setFormError(err.message || 'Something went wrong. Please try again.');
       setSubmitting(false);
@@ -87,10 +85,9 @@ export default function LoginPage() {
 
         <div className="flex items-center justify-between gap-3">
           <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
-            <input type="checkbox" checked={values.remember} onChange={set('remember')} className="m-0 h-[18px] w-[18px] accent-brand" />
+            <input type="checkbox" checked={values.remember} onChange={set('remember')} className="m-0 h-4.5 w-4.5 accent-brand" />
             Remember me
           </label>
-          {/* Point this at a reset-password page once you build one */}
           <a href="#" className="text-sm font-semibold">Forgot password?</a>
         </div>
 

@@ -5,7 +5,7 @@ const ProductsContext = createContext(null);
 
 export function ProductsProvider({children}) {
     const [products, setProducts] = useState([]);
-    const [status, setStatus] = useState('loading') //possible values: loading, ready, error
+    const [status, setStatus] = useState('loading') 
 
     useEffect(() => {
         let cancelled = false;

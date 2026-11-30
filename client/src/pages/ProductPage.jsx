@@ -23,7 +23,6 @@ export default function ProductPage() {
   const { getProduct } = useProducts();
   const { id } = useParams();
   const product = getProduct(id);
-  // `key` resets all selections when moving to another product
   return product ? <ProductDetail key={product.id} product={product} /> : <NotFoundPage />;
 }
 

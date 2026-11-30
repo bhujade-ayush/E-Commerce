@@ -1,7 +1,5 @@
 import mongoose from 'mongoose';
 
-// Each item is a snapshot of the product at the moment of purchase, so an old
-// order still shows what was paid even if the product's price or name changes later.
 const orderItemSchema = new mongoose.Schema(
   {
     productId: { type: String, required: true },
@@ -19,15 +17,14 @@ export const ORDER_STATUSES = ['placed', 'shipped', 'out_for_delivery', 'deliver
 
 const orderSchema = new mongoose.Schema(
   {
-    orderNumber: { type: String, required: true, unique: true }, // shown to shoppers, e.g. SF-M3K9QZ7A
+    orderNumber: { type: String, required: true, unique: true },
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     items: { type: [orderItemSchema], validate: (v) => v.length > 0 },
 
     contact: { email: String, phone: String },
     address: { name: String, line1: String, city: String, state: String, pin: String },
     shipping: { type: String, enum: ['standard', 'express'], required: true },
-    // Only the method is stored. Card numbers must never reach this server:
-    // a payment gateway (Razorpay, Stripe…) handles those directly.
+
     payment: { type: String, enum: ['upi', 'card', 'net', 'cod'], required: true },
 
     subtotal: { type: Number, required: true },

@@ -1,10 +1,7 @@
-// Request body rules, checked by the `validate` middleware before a route runs.
-// They match the rules shown on the frontend forms.
 import { z } from 'zod';
 
 const email = z.string().trim().toLowerCase().email('Enter a valid email, like name@example.com.');
 
-// Accepts "98765 43210", "+91 9876543210" or "9876543210" and stores "9876543210".
 const indianMobile = z
   .string()
   .transform((s) => s.replace(/\D/g, ''))
@@ -14,7 +11,7 @@ const indianMobile = z
 const password = z
   .string()
   .min(8, 'Use at least 8 characters.')
-  .max(72, 'Use at most 72 characters.') // bcrypt only uses the first 72 bytes
+  .max(72, 'Use at most 72 characters.') 
   .regex(/[a-z]/i, 'Include at least one letter.')
   .regex(/\d/, 'Include at least one number.');
 

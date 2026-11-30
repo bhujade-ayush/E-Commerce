@@ -6,7 +6,7 @@ import { createOrderSchema } from '../lib/schemas.js';
 
 const router = Router();
 
-router.use(requireAuth); // every order route needs a signed-in shopper
+router.use(requireAuth);
 
 router.post('/', validate(createOrderSchema), createOrder);
 router.get('/', listOrders);

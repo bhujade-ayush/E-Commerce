@@ -4,11 +4,7 @@ import Icon from '../ui/Icon.jsx';
 import SearchSuggestions from './SearchSuggestions.jsx';
 import { cx } from '../../lib/format.js';
 
-/**
- * Search input with a suggestions dropdown.
- * variant="desktop": compact box in the header row.
- * variant="mobile":  full-width bar with a "Search" button and close (✕) button.
- */
+
 export default function SearchBox({ variant = 'desktop', autoFocus = false, onClose }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -19,7 +15,6 @@ export default function SearchBox({ variant = 'desktop', autoFocus = false, onCl
   const inputId = useId();
   const isMobile = variant === 'mobile';
 
-  // Close the dropdown when the page changes or on outside click.
   useEffect(() => setOpen(false), [location.pathname, location.search]);
   useEffect(() => {
     function handle(e) {
@@ -74,7 +69,6 @@ export default function SearchBox({ variant = 'desktop', autoFocus = false, onCl
             placeholder="Search products"
             className={cx(
               'min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-muted',
-              // 16px on phones stops iOS zooming into the field
               isMobile ? 'text-base' : 'text-sm',
             )}
           />

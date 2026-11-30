@@ -13,7 +13,6 @@ const labelClass = 'px-3 pb-1 pt-2.5 text-xs font-semibold uppercase tracking-wi
 
 const searchHref = (q) => `/search?q=${encodeURIComponent(q)}`;
 
-/** Dropdown under the search box. `onPick` closes it after a choice. */
 export default function SearchSuggestions({ id, query, onPick }) {
   const { products } = useProducts();
   const q = query.trim().toLowerCase();

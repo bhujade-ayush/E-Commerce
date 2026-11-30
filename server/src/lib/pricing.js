@@ -1,4 +1,3 @@
-// Order totals. These rules match the frontend (CartContext and CheckoutPage).
 
 export const PRICING = {
   freeDeliveryThreshold: 999,
@@ -6,13 +5,8 @@ export const PRICING = {
   expressFee: 149,
 };
 
-// In a real store these would live in the database with start/end dates.
 const PROMO_CODES = { SAVE10: 0.1 };
 
-/**
- * @param lines    [{ unitPrice, qty }]
- * @param options  { shipping: 'standard' | 'express', promoCode?: string }
- */
 export function priceOrder(lines, { shipping, promoCode } = {}) {
   const subtotal = lines.reduce((sum, l) => sum + l.unitPrice * l.qty, 0);
 

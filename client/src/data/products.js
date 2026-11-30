@@ -1,5 +1,3 @@
-// Sample catalogue. Replace with data from your backend / API.
-// `tint` is the placeholder image colour until real photos are added.
 
 const CATEGORY_MAP = {
   'mens-shirts': 'Clothing', 'tops': 'Clothing', 'womens-dresses': 'Clothing',
@@ -37,7 +35,6 @@ export async function fetchProducts(){
   return list.map((p) => ({...p, popular: top8.includes(p.id)}));
 }
 
-// Shared options used on the product page (per-product in a real catalogue).
 
 export const SIZES_BY_CATEGORY = {
   Clothing: [ { label: 'XS', soldOut: true }, { label: 'S' }, { label: 'M' }, { label: 'L' }, { label: 'XL' }, ],
@@ -55,7 +52,6 @@ export function discountPercent(product) {
   return product.was ? Math.round((1 - product.price / product.was) * 100) : 0;
 }
 
-/** Simple keyword search: every word must appear in the name or category. */
 export function searchProducts(list, query) {
   const words = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
   if (words.length === 0) return list;

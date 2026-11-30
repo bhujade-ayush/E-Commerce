@@ -12,7 +12,7 @@ export default function QuantityStepper({ value, onChange, min = 1, max = 10, la
         disabled={value <= min}
         className={cx('h-full text-xl text-ink disabled:text-line-strong', w)}
       >
-        −
+        -
       </button>
       <span aria-live="polite" className="min-w-8 text-center font-semibold">
         {value}

@@ -1,4 +1,3 @@
-// Turns a saved order into the tracking card the chat panel draws (OrderCard in MessageParts.jsx).
 
 const STEPS = [
   { status: 'placed', label: 'Order placed' },

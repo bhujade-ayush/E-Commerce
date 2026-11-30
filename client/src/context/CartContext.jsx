@@ -22,13 +22,12 @@ export function CartProvider({ children }) {
   const { getProduct } = useProducts();
 
   const [lines, setLines] = useState(loadCart);
-  const [promo, setPromo] = useState(null); // e.g. { code: 'SAVE10', rate: 0.1 }
-
+  const [promo, setPromo] = useState(null);
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
     } catch {
-      /* storage unavailable — cart still works for this visit */
+      
     }
   }, [lines]);
 
@@ -71,7 +70,6 @@ export function CartProvider({ children }) {
         setPromo(null);
       },
       applyPromo(code) {
-        // Validate codes on your server in production.
         if (code.trim().toUpperCase() === 'SAVE10') {
           setPromo({ code: 'SAVE10', rate: 0.1 });
           return true;
