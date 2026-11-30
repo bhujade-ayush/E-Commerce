@@ -1,15 +1,4 @@
-// Scripted replies so the UI works without a backend.
-// Replace `getReply` with a call to your AI service. Keep the same reply shape:
-//
-//   {
-//     text: string,                 // always
-//     list?: string[],              // bullet list
-//     productIds?: string[],        // product cards with "Add" buttons
-//     compare?: { columns: string[], rows: string[][] },  // comparison table
-//     order?: { id, summary, steps: [{ label, when, done }] }, // tracking card
-//     chips?: string[],             // suggested follow-ups
-//   }
-
+import { api } from '../../lib/api.js';
 
 export const WELCOME = {
   text: 'Hi! I can help you find products, compare options, pick the right size, or check on an order. What are you looking for today?',
@@ -77,9 +66,18 @@ const SCRIPTS = {
   },
 };
 
-/** Returns a reply object (see shape above). Async so a real API can drop in. */
+
 export async function getReply(message, products) {
-  await new Promise((r) => setTimeout(r, 900)); // simulated thinking time
+    try {
+    return await api('/api/assistant', {
+      method: 'POST',
+      body: { messages: [...history, { role: 'user', text: message }] },
+    });
+  } catch (err) {
+    if (err.status !== 503 && err.status !== 0) return { text: err.message };
+  }
+
+  await new Promise((r) => setTimeout(r, 900)); 
   if (SCRIPTS[message]) return SCRIPTS[message];
 
   const words = message.toLowerCase().split(/\s,+/).filter((w) => w.length > 2);

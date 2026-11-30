@@ -78,7 +78,7 @@ export default function AccountMenu() {
             <p className="m-0 truncate text-sm text-muted">{user.email}</p>
           </div>
           <div className="my-1 border-t border-line" />
-          <a href="#" className={rowClass}>My orders</a>
+          <Link to="/orders" className={rowClass}>My orders</Link>
           <a href="#" className={rowClass}>Wishlist</a>
           <a href="#" className={rowClass}>Account settings</a>
           <div className="my-1 border-t border-line" />

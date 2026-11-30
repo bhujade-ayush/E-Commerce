@@ -1,0 +1,29 @@
+{
+  "name": "storefront-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API for the Storefront e-commerce showcase: accounts, orders and the AI shopping assistant.",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "dev": "nodemon --exec \"node --env-file=.env\" src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.15.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

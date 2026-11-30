@@ -23,7 +23,8 @@ function mapProduct(p){
     image: p.thumbnail,
     images: p.images,
     tint: "#F5F5F2",
-    rating: p.rating
+    rating: p.rating,
+    stock: p.stock,
   }
 }
 

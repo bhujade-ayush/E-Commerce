@@ -13,6 +13,7 @@ import AuthLayout from './components/layout/AuthLayout.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
+import OrdersPage from './pages/OrdersPage.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="search" element={<SearchPage />} />
           <Route path="*" element={<NotFoundPage />} />
           <Route path="wishlist" element={<ComingSoon />} />
+          <Route path="orders" element={<OrdersPage />} />
         </Route>
         <Route element={<CheckoutLayout />}>
           <Route path="checkout" element={<CheckoutPage />} />

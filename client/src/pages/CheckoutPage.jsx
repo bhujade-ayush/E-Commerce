@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import Icon from '../components/ui/Icon.jsx';
 import OrderTotals from '../components/cart/OrderTotals.jsx';
 import { btn, container, input, label } from '../components/ui/styles.js';
 import { useCart } from '../context/CartContext.jsx';
 import { inr, cx } from '../lib/format.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import { api } from '../lib/api.js';
 
 const STATES = ['Delhi', 'Jharkhand', 'Karnataka', 'Maharashtra', 'Tamil Nadu', 'West Bengal'];
 const EXPRESS_FEE = 149;
@@ -55,14 +57,19 @@ function Steps({ current }) {
 }
 
 export default function CheckoutPage() {
-  const { items, delivery, total, clearCart } = useCart();
+  const { items, delivery, total, clearCart, promo } = useCart();
+  const { isLoggedIn, checking } = useAuth();
+  const [submitting, setSubmitting] = useState(false);
   const [ship, setShip] = useState('standard');
   const [pay, setPay] = useState('upi');
-  const [placed, setPlaced] = useState(null); // order total once placed
+  const [placed, setPlaced] = useState(null); 
+  const [error, setError] = useState('')
 
   const deliveryFee = ship === 'express' ? EXPRESS_FEE : delivery;
   const grandTotal = total - delivery + deliveryFee;
 
+  if (checking) return null;
+  if (!isLoggedIn && placed === null) return <Navigate to="/login" state={{ from: '/checkout' }} replace />;
   if (placed !== null) {
     return (
       <main className={`${container} pb-20 pt-8`}>
@@ -73,9 +80,10 @@ export default function CheckoutPage() {
           </span>
           <h1 className="m-0 font-display text-3xl font-bold">Order placed</h1>
           <p className="m-0 text-[15px] leading-relaxed text-muted">
-            Thanks for your order of {inr(placed)}. We’ve sent a confirmation to your email with tracking details.
+              Thanks for your order of {inr(placed.total)}. Your order number is <strong>{placed.orderNumber}</strong>.
           </p>
           <Link to="/" className={cx(btn.primary, 'mt-2')}>Continue shopping</Link>
+          <Link to="/orders" className={btn.secondary}>View my orders</Link>
         </div>
       </main>
     );
@@ -90,12 +98,31 @@ export default function CheckoutPage() {
     );
   }
 
-  function placeOrder(e) {
-    e.preventDefault();
-    // Send the order to your backend / payment gateway here.
-    setPlaced(grandTotal);
+async function placeOrder(e) {
+  e.preventDefault();
+  const field = (id) => e.currentTarget.elements.namedItem(id)?.value.trim() ?? '';
+  setSubmitting(true);
+  setError('');
+  try {
+    const { order } = await api('/api/orders', {
+      method: 'POST',
+      body: {
+        items: items.map((l) => ({ productId: l.productId, variant: l.variant, qty: l.qty })),
+        shipping: ship,
+        payment: pay, 
+        promoCode: promo?.code,
+        contact: { email: field('email'), phone: field('phone') },
+        address: { name: field('name'), line1: field('address'), city: field('city'), state: field('state'), pin: field('pin') },
+      },
+    });
+    setPlaced(order); 
     clearCart();
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setSubmitting(false);
   }
+}
 
   const optionClass = (checked) =>
     cx('flex cursor-pointer items-center gap-3.5 rounded-xl px-[18px]', checked ? 'border-2 border-brand' : 'border border-line-strong hover:border-ink');
@@ -203,8 +230,9 @@ export default function CheckoutPage() {
           <div className="border-t border-[#DAD9D3] pt-4">
             <OrderTotals deliveryOverride={deliveryFee} />
           </div>
-          <button type="submit" form="checkout-form" className={cx(btn.primary, 'h-13 text-base')}>
-            Place order · {inr(grandTotal)}
+          {error && <p role="alert" className="m-0 rounded-[10px] bg-[#FDECEA] px-4 py-3 text-sm text-sale">{error}</p>}
+          <button type="submit" form="checkout-form" disabled={submitting}className={cx(btn.primary, 'h-13 text-base')}>
+            {submitting ? 'Placing order…' : `Place order · ${inr(grandTotal)}`}
           </button>
           <p className="m-0 text-center text-[13px] leading-normal text-muted">
             By placing your order you agree to our <a href="#">Terms</a> and <a href="#">Privacy policy</a>.

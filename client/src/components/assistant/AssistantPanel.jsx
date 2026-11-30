@@ -11,10 +11,6 @@ import { useProducts } from '../../context/ProductsContext.jsx';
 
 const freshChat = () => [{ role: 'bot', ...WELCOME }];
 
-/**
- * Chat drawer. Docks on the right on desktop (store dimmed behind it),
- * fills the screen on phones.
- */
 export default function AssistantPanel() {
   const { products } = useProducts();
 
@@ -28,12 +24,10 @@ export default function AssistantPanel() {
   const requestId = useRef(0);
   const inputId = useId();
 
-  // Keep the newest message in view.
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [messages, typing, isOpen]);
 
-  // Focus the input on open, close on Escape, and stop the page scrolling behind.
   useEffect(() => {
     if (!isOpen) return undefined;
     inputRef.current?.focus();
@@ -51,12 +45,19 @@ export default function AssistantPanel() {
     const q = text.trim();
     if (!q || typing) return;
     const id = ++requestId.current;
+    const history = messages
+      .filter((m) => m.text)
+      .slice(-10)
+      .map((m) => ({ 
+        role: m.role === 'user' ? 'user' : 'assistant', 
+        text: m.productIds?.length ? `${m.text}\n[Products shown: ${m.productIds.join(', ')}]` : m.text,
+       }));
     setMessages((m) => [...m, { role: 'user', text: q }]);
     setInput('');
     setTyping(true);
     try {
-      const reply = await getReply(q, products);
-      if (id !== requestId.current) return; // chat was reset meanwhile
+      const reply = await getReply(q, products, history);
+      if (id !== requestId.current) return; 
       setMessages((m) => [...m, { role: 'bot', ...reply }]);
     } catch {
       if (id !== requestId.current) return;
@@ -79,7 +80,6 @@ export default function AssistantPanel() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      {/* Dimmed store behind the panel (desktop) */}
       <button
         type="button"
         aria-label="Close assistant"
